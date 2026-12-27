@@ -6,7 +6,7 @@ Adds a **"译"** (Translate) button to the bottom of Xournal++'s PDF text select
 
 | Item | Details |
 | --- | --- |
-| Plugin version | `0.3.1` |
+| Plugin version | `0.3.2` |
 | Tested with | Xournal++ `1.3.8` (uses bundled Lua 5.5 + LuaGObject) |
 | Tested environment | **Windows 11 only**; other systems and versions are untested |
 | License | [MIT](./LICENSE) |
@@ -50,7 +50,7 @@ Then **fully quit and restart Xournal++**, and make sure `PdfTranslate` is enabl
 1. Open **Plugins -> PdfTranslate: Settings & Help...** (the **Help** button at the bottom expands the built-in usage notes);
 2. Choose **LLM (OpenAI-compatible)** as the engine and fill in:
    - **Base URL**: default `https://api.deepseek.com/v1` (the plugin appends `/chat/completions`; a full endpoint works too);
-   - **Model**: default `deepseek-chat`;
+   - **Model**: default `deepseek-flash` (DeepSeek's current model; the old `deepseek-chat` alias is retired); requests to `api.deepseek.com` automatically send `thinking: {"type": "disabled"}` so translation stays fast and cheap;
    - **API key**: masked entry with a "Show" checkbox;
    - **Target language**: default `zh-CN`, e.g. `en`, `ja`;
 3. Optionally click **Test connection** — the returned translation or the error is shown inside the dialog;

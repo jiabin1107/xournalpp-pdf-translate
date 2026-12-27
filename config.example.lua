@@ -20,7 +20,7 @@ return {
     -- LLM settings (used when provider = "llm").
     -- Works with DeepSeek, OpenAI, SiliconFlow, Qwen and other compatible APIs.
     llmBaseUrl = "https://api.deepseek.com/v1",
-    llmModel = "deepseek-chat",
+    llmModel = "deepseek-flash",
     llmApiKey = "",            -- keep empty here; enter it in the Settings dialog
     llmTimeoutSec = 60,
     llmMaxInputChars = 12000,  -- long selections are rejected instead of truncated

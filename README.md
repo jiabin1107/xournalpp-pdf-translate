@@ -6,7 +6,7 @@
 
 | 项目 | 说明 |
 | --- | --- |
-| 插件版本 | `0.3.1` |
+| 插件版本 | `0.3.2` |
 | 适配版本 | Xournal++ `1.3.8`（依赖内置 Lua 5.5 + LuaGObject） |
 | 实测环境 | **仅 Windows 11**；其他系统与版本尚未测试 |
 | 许可证 | [MIT](./LICENSE) |
@@ -50,7 +50,7 @@ git clone https://gitee.com/jiabin1107/xournalpp-pdf-translate "$env:LOCALAPPDAT
 1. 点菜单 **插件 → PdfTranslate：设置与说明…**（窗口底部「使用说明」可展开内置帮助）；
 2. 「翻译引擎」选 **大模型（OpenAI 兼容）**，填写：
    - **Base URL**：默认 `https://api.deepseek.com/v1`（填到 `/v1` 即可，插件自动补 `/chat/completions`；直接填完整地址也可以）；
-   - **模型**：默认 `deepseek-chat`；
+   - **模型**：默认 `deepseek-flash`（DeepSeek 现行模型；旧名 `deepseek-chat` 已下线）；对 `api.deepseek.com` 请求会自动附带 `thinking: {"type": "disabled"}` 关闭思考模式，翻译更快更省；
    - **API Key**：密码框输入，可勾选「显示」核对；
    - **目标语言**：默认 `zh-CN`，可改 `en`、`ja` 等；
 3. 可点 **测试连接** 验证，成功会在窗口内显示返回译文；

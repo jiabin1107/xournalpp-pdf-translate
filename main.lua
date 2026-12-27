@@ -18,7 +18,7 @@
 local Gio, Gtk, Gdk, GLib
 
 local M = {
-    _version = "0.3.1",
+    _version = "0.3.2",
     _language = nil,
     _grid = nil,
     _translateButton = nil,
@@ -46,7 +46,7 @@ local DEFAULT_CONFIG = {
 
     -- OpenAI-compatible LLM endpoint (used when provider == "llm").
     llmBaseUrl = "https://api.deepseek.com/v1",
-    llmModel = "deepseek-chat",
+    llmModel = "deepseek-flash",
     llmApiKey = "",
     llmTimeoutSec = 60,
     llmMaxInputChars = 12000,
@@ -828,7 +828,7 @@ local function buildLLMPayload(text, langpair, cfg)
         .. ". Output only the translation, with no explanation, no quotes and no code fences. "
         .. "Preserve formulas, symbols, numbers, citations and line breaks. "
         .. "Keep terms that must not be translated unchanged."
-    return {
+    local payload = {
         model = cfg.llmModel,
         messages = {
             { role = "system", content = systemPrompt },
@@ -837,6 +837,15 @@ local function buildLLMPayload(text, langpair, cfg)
         temperature = 0.2,
         stream = false,
     }
+    -- DeepSeek models (deepseek-flash / deepseek-v4-pro) enable thinking mode
+    -- by default, and reasoning tokens are billed as output. Translation does
+    -- not need it, so disable thinking for DeepSeek endpoints (keeps cost low
+    -- and latency short; temperature also works only in non-thinking mode).
+    local base = tostring(cfg.llmBaseUrl or ""):lower()
+    if base:find("deepseek", 1, true) then
+        payload.thinking = { type = "disabled" }
+    end
+    return payload
 end
 
 local function cleanLLMOutput(text)
