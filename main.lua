@@ -18,7 +18,7 @@
 local Gio, Gtk, Gdk, GLib
 
 local M = {
-    _version = "0.3.0",
+    _version = "0.3.1",
     _language = nil,
     _grid = nil,
     _translateButton = nil,
@@ -293,7 +293,7 @@ local STRINGS = {
             "",
             "1. 用「选择线性 PDF 文本」工具（装 ExcalidrawKeys 时按 W）在 PDF 背景上拖选文字，直到出现小浮窗。",
             "2. 点击小浮窗里新增的「译」按钮。",
-            "3. 默认稍等片刻，译文会插入到所选文字正下方；关闭「自动插入」时会先弹出预览，由你选择插入、复制或关闭。",
+            "3. 默认稍等片刻，译文会插入到所选文字正下方，并自动切换到「选择对象」工具、选中刚插入的译文，方便直接拖动或调整；关闭「自动插入」时会先弹出预览，由你选择插入、复制或关闭。",
             "",
             "翻译服务：",
             "· 在菜单「PdfTranslate：设置与说明…」里切换「MyMemory（免费）」或「大模型（OpenAI 兼容）」。",
@@ -379,7 +379,7 @@ local STRINGS = {
             "",
             "1. Use the Select Linear PDF Text tool (press W if ExcalidrawKeys is installed) to drag-select text on a PDF background until the small popup appears.",
             "2. Click the new \"译\" button in the popup.",
-            "3. By default the translation is inserted below the selected text. With \"auto insert\" off, a preview first lets you insert, copy or close.",
+            "3. By default the translation is inserted below the selected text, then the plugin switches to the Select Object tool and selects the newly inserted translation so you can drag or adjust it right away. With \"auto insert\" off, a preview first lets you insert, copy or close.",
             "",
             "Translation service:",
             "- In the menu \"PdfTranslate: Settings & Help...\", choose MyMemory (free) or an OpenAI-compatible LLM.",
@@ -2026,18 +2026,53 @@ local function resolvePlacement(anchor, cfg, fontSize, gapOverride)
     return x, y, avail
 end
 
+-- Switch to the Select Object tool and select the freshly inserted text
+-- references returned by app.addTexts, so the translation can be moved or
+-- resized immediately.
+local function selectInsertedTexts(refs)
+    if type(refs) ~= "table" or #refs == 0 then
+        return false
+    end
+    local C = app and app.C
+    local target = (C and C.Tool_selectObject) or 10
+    pcall(function()
+        app.uiAction({ action = "ACTION_TOOL_SELECT_OBJECT" })
+    end)
+    local current = nil
+    pcall(function()
+        current = app.getActionState("select-tool")
+    end)
+    if current ~= target then
+        pcall(function()
+            app.changeActionState("select-tool", target)
+        end)
+    end
+    pcall(function()
+        app.clearSelection()
+    end)
+    local ok = pcall(function()
+        app.addToSelection(refs)
+    end)
+    pcall(function()
+        app.refreshPage()
+    end)
+    return ok
+end
+
 local function insertTranslation(translated, langpair, anchor, sourceText, callback)
     local cfg = CONFIG
     local metrics = selectionMetrics(anchor, sourceText, cfg)
     local fontName, fontSize, autoSize = resolveFont(langpair, metrics)
     local color = resolveColor()
-    -- Double/triple-click selections only record the click point (zero height);
-    -- shift the anchor below that line so the translation does not cover it.
+    -- Double/triple-click selections only record the click point (zero height).
+    -- Move just past the clicked line's descent (not a whole line pitch, which
+    -- pushed the translation onto the following line or two lines down).
     local placeAnchor = anchor
     local selH = (tonumber(anchor.selBottom) or 0) - (tonumber(anchor.selTop) or 0)
     if selH < 2 then
         placeAnchor = shallowCopy(anchor)
-        placeAnchor.selBottom = (tonumber(anchor.selBottom or anchor.y) or 0) + metrics.linePitch
+        local descent = math.max(1.5, metrics.origSize * 0.22)
+        placeAnchor.selBottom = (tonumber(anchor.selBottom or anchor.y) or 0) + descent
     end
     local x, y0, avail = resolvePlacement(placeAnchor, cfg, fontSize, autoSize and metrics.gap or nil)
     local lines = wrapText(translated, fontSize, avail)
@@ -2058,8 +2093,8 @@ local function insertTranslation(translated, langpair, anchor, sourceText, callb
         callback(false, "no lines to insert")
         return
     end
-    local ok, err = pcall(function()
-        app.addTexts({
+    local ok, refs = pcall(function()
+        return app.addTexts({
             texts = texts,
             allowUndoRedoAction = "grouped",
         })
@@ -2068,28 +2103,36 @@ local function insertTranslation(translated, langpair, anchor, sourceText, callb
         pcall(function()
             app.refreshPage()
         end)
+        selectInsertedTexts(refs)
         callback(true, nil)
     else
         -- Fall back to one call per line (still grouped if supported).
         local inserted = 0
+        local allRefs = {}
         for _, item in ipairs(texts) do
-            local okLine = pcall(function()
-                app.addTexts({
+            local okLine, lineRefs = pcall(function()
+                return app.addTexts({
                     texts = { item },
                     allowUndoRedoAction = "individual",
                 })
             end)
             if okLine then
                 inserted = inserted + 1
+                if type(lineRefs) == "table" then
+                    for _, ref in ipairs(lineRefs) do
+                        allRefs[#allRefs + 1] = ref
+                    end
+                end
             end
         end
         if inserted > 0 then
             pcall(function()
                 app.refreshPage()
             end)
+            selectInsertedTexts(allRefs)
             callback(true, nil)
         else
-            callback(false, tostring(err))
+            callback(false, tostring(refs))
         end
     end
 end

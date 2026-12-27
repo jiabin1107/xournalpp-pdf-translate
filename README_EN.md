@@ -6,7 +6,7 @@ Adds a **"译"** (Translate) button to the bottom of Xournal++'s PDF text select
 
 | Item | Details |
 | --- | --- |
-| Plugin version | `0.3.0` |
+| Plugin version | `0.3.1` |
 | Tested with | Xournal++ `1.3.8` (uses bundled Lua 5.5 + LuaGObject) |
 | Tested environment | **Windows 11 only**; other systems and versions are untested |
 | License | [MIT](./LICENSE) |
@@ -23,6 +23,7 @@ Adds a **"译"** (Translate) button to the bottom of Xournal++'s PDF text select
 - **Manual style**: untick "Auto-fit" to set font (installed families), size, colour (`#RRGGBB`) and gap manually;
 - **Single menu entry**: the plugin menu contains only **"PdfTranslate: Settings & Help..."**; the settings dialog has a **Help / Hide help** button that expands or collapses the built-in usage notes;
 - Direction is detected automatically: English → target language (Simplified Chinese by default), or Chinese → English when the selected text already contains Chinese and the target is Chinese;
+- **Auto-select after insertion**: once inserted, the plugin switches to the Select Object tool and selects the new translation (all lines together) so you can drag or resize it immediately;
 - The whole translation is one undo group (`Ctrl+Z` once).
 
 ## Installation
@@ -42,7 +43,7 @@ Then **fully quit and restart Xournal++**, and make sure `PdfTranslate` is enabl
 
 1. On a page with a PDF background, pick the **Select Linear PDF Text** tool (press `W` if ExcalidrawKeys is installed, or use the toolbar tool) and drag-select the text;
 2. Click the **"译"** button at the bottom of the popup;
-3. After a second or two the translation appears below the selected text with its size and position fitted to the selection. If auto insert is off, preview first and decide whether to insert.
+3. After a second or two the translation appears below the selected text with its size and position fitted to the selection, and is automatically selected with the Select Object tool so you can fine-tune its position. If auto insert is off, preview first and decide whether to insert.
 
 ## LLM settings
 
