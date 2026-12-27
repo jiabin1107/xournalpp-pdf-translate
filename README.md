@@ -9,7 +9,7 @@
 | 插件版本 | `0.3.2` |
 | 适配版本 | Xournal++ `1.3.8`（依赖内置 Lua 5.5 + LuaGObject） |
 | 实测环境 | **仅 Windows 11**；其他系统与版本尚未测试 |
-| 许可证 | [MIT](./LICENSE) |
+| 许可证 | [Unlicense](./LICENSE)（公有领域，无需署名） |
 
 ## 功能
 
@@ -78,4 +78,4 @@ git clone https://gitee.com/jiabin1107/xournalpp-pdf-translate "$env:LOCALAPPDAT
 
 ## 许可证
 
-[MIT](./LICENSE)
+本项目以 [Unlicense](./LICENSE) 发布，属于公有领域，可自由使用、修改、分发，无需署名。

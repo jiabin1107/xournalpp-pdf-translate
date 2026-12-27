@@ -9,7 +9,7 @@ Adds a **"译"** (Translate) button to the bottom of Xournal++'s PDF text select
 | Plugin version | `0.3.2` |
 | Tested with | Xournal++ `1.3.8` (uses bundled Lua 5.5 + LuaGObject) |
 | Tested environment | **Windows 11 only**; other systems and versions are untested |
-| License | [MIT](./LICENSE) |
+| License | [Unlicense](./LICENSE) (public domain, no attribution required) |
 
 ## Features
 
@@ -78,4 +78,4 @@ Precedence: `defaults -> config.lua (hand-written, optional) -> preferences.lua 
 
 ## License
 
-[MIT](./LICENSE)
+Released under the [Unlicense](./LICENSE): this is free and unencumbered software released into the public domain. Use, modify and redistribute freely, with no attribution required.
