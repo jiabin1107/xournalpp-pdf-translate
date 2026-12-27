@@ -1,0 +1,3 @@
+# Local configuration (may contain personal settings or API keys)
+config.lua
+preferences.lua
