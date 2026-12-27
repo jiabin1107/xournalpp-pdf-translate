@@ -11,8 +11,6 @@ Adds a **"译"** (Translate) button to the bottom of Xournal++'s PDF text select
 | Tested environment | **Windows 11 only**; other systems and versions are untested |
 | License | [MIT](./LICENSE) |
 
-> This is a standalone repository, independent of the shortcut plugin [ExcalidrawKeys](https://gitee.com/jiabin1107/xournalpp-excalidraw-keybinds). With ExcalidrawKeys installed you can press `W` to pick the Select Linear PDF Text tool; without it, pick the PDF text tool from the toolbar.
-
 ## Features
 
 - Appends a full-width **"译"** button to the bottom of Xournal++'s built-in **PDF text selection popup** (Copy / Highlight / Underline / Strikethrough / Toggle linear vs. rectangular selection);

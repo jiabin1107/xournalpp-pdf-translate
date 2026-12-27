@@ -11,8 +11,6 @@
 | 实测环境 | **仅 Windows 11**；其他系统与版本尚未测试 |
 | 许可证 | [MIT](./LICENSE) |
 
-> 本插件是独立仓库，与快捷键插件 [ExcalidrawKeys](https://gitee.com/jiabin1107/xournalpp-excalidraw-keybinds) 互不依赖；装了 ExcalidrawKeys 可以直接按 `W` 选择线性 PDF 文本，没装也可以从工具栏选择 PDF 文本工具。
-
 ## 功能
 
 - 在 Xournal++ 自带的 **PDF 文本选择悬浮小窗**（复制 / 高亮 / 下划线 / 删除线 / 切换线性与矩形选区）底部追加一个整行宽的 **「译」** 按钮；
